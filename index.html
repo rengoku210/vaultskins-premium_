@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultSkins — Premium Digital Gaming Services | Valorant Marketplace</title>
+    <meta name="description" content="The premium digital vault for Valorant accounts, rare skins, rank boosting, coaching, and elite gaming services. Trusted by thousands of serious buyers worldwide.">
+    <meta name="keywords" content="Valorant accounts, buy Valorant account, Valorant skins, rank boosting, gaming marketplace, VP top-up, gaming coaching">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ========== SCROLL PROGRESS ========== -->
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+    <!-- ========== SOCIAL PROOF TOASTS ========== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ========== LOADING SCREEN ========== -->
+    <div id="loader" class="loader">
+        <div class="loader-inner">
+            <div class="loader-orb"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring loader-ring--2"></div>
+            <p class="loader-text">INITIALIZING VAULT</p>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- ========== CURSOR GLOW ========== -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+
+    <!-- ========== 3D CANVAS ========== -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L2 9v14l14 7 14-7V9L16 2z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M16 2v28M2 9l14 7 14-7M2 23l14-7 14 7" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                    <circle cx="16" cy="16" r="4" fill="currentColor" opacity="0.8"/>
+                </svg>
+                <span>VAULT<em>SKINS</em></span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#marketplace" class="nav-link">Marketplace</a>
+                <!-- Services dropdown -->
+                <div class="nav-dropdown">
+                    <a href="#services" class="nav-link nav-link--dropdown">
+                        Services
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="margin-left:4px;transition:transform 0.2s"><polyline points="6 9 12 15 18 9"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu">
+                        <a href="#services" class="nav-dropdown-item" data-service="boosting">
+                            <span class="ndi-icon" style="background:rgba(34,197,94,0.12);color:#22c55e">⚡</span>
+                            <div><strong>Rank Boosting</strong><span>Iron to Radiant</span></div>
+                        </a>
+                        <a href="#services" class="nav-dropdown-item" data-service="coaching">
+                            <span class="ndi-icon" style="background:rgba(168,85,247,0.12);color:#a855f7">🎯</span>
+                            <div><strong>Pro Coaching</strong><span>1-on-1 Radiant</span></div>
+                        </a>
+                        <a href="#services" class="nav-dropdown-item" data-service="vp">
+                            <span class="ndi-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6">💎</span>
+                            <div><strong>VP Top-Up</strong><span>Best INR Rates</span></div>
+                        </a>
+                        <a href="#services" class="nav-dropdown-item" data-service="rental">
+                            <span class="ndi-icon" style="background:rgba(212,168,67,0.12);color:#d4a843">🔑</span>
+                            <div><strong>Account Rentals</strong><span>Hour/Day/Week</span></div>
+                        </a>
+                        <a href="#plans" class="nav-dropdown-item" data-service="emi">
+                            <span class="ndi-icon" style="background:rgba(6,182,212,0.12);color:#06b6d4">💳</span>
+                            <div><strong>EMI Plans</strong><span>Easy Instalment</span></div>
+                        </a>
+                    </div>
+                </div>
+                <a href="#showcase" class="nav-link">Showcase</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#trust" class="nav-link">Reviews</a>
+                <a href="#plans" class="nav-link">Membership</a>
+            </div>
+            <div class="nav-actions">
+                <!-- Theme toggle -->
+                <button class="nav-icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+                    <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                    <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <!-- Customizer trigger -->
+                <button class="nav-icon-btn" id="customizer-trigger" title="Customizer" aria-label="Open customizer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                </button>
+                <a href="#contact" class="nav-cta">Get Started</a>
+                <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#marketplace" class="mobile-link">Marketplace</a>
+            <a href="#services" class="mobile-link">Services</a>
+            <a href="#showcase" class="mobile-link">Showcase</a>
+            <a href="#trust" class="mobile-link">Reviews</a>
+            <a href="#plans" class="mobile-link">Membership</a>
+            <a href="#contact" class="mobile-link mobile-link--cta">Get Started</a>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-layers">
+            <div class="hero-grid"></div>
+            <div class="hero-radial"></div>
+            <div class="hero-particles" id="hero-particles"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" data-animate="fade-up">
+                <span class="badge-dot"></span>
+                <span>THE #1 PREMIUM VALORANT PLATFORM</span>
+            </div>
+            <h1 class="hero-title" data-animate="fade-up" data-delay="0.1">
+                <span class="hero-title-line">THE DIGITAL</span>
+                <span class="hero-title-line hero-title-line--accent">VAULT</span>
+            </h1>
+            <p class="hero-subtitle" data-animate="fade-up" data-delay="0.2">
+                Premium accounts. Rare skins. Elite services.<br>
+                Your gateway to Valorant's most exclusive marketplace.
+            </p>
+            <div class="hero-actions" data-animate="fade-up" data-delay="0.3">
+                <a href="#marketplace" class="btn btn--primary">
+                    <span>Explore Marketplace</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#contact" class="btn btn--glass">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                    <span>Contact Us</span>
+                </a>
+            </div>
+            <div class="hero-stats-mini" data-animate="fade-up" data-delay="0.4">
+                <div class="hero-stat-item">
+                    <strong class="counter" data-target="10000" data-suffix="K+" data-divisor="1000">0K+</strong><span>Accounts Sold</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <strong class="counter" data-target="998" data-suffix="%" data-decimal="1" data-divisor="10">0%</strong><span>Satisfaction</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <strong>24/7</strong><span>Support</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <strong class="counter" data-target="5000" data-suffix="+" >0+</strong><span>Happy Clients</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" data-animate="fade-up" data-delay="0.6">
+            <div class="scroll-line"></div>
+            <span>SCROLL TO EXPLORE</span>
+        </div>
+    </section>
+
+    <!-- ========== STATS TICKER ========== -->
+    <section class="ticker-section">
+        <div class="ticker-track">
+            <div class="ticker-content" id="ticker">
+                <span class="ticker-item"><em>10,000+</em> ACCOUNTS DELIVERED</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>5,000+</em> HAPPY CLIENTS</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>100%</em> SECURE TRANSACTIONS</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>INSTANT</em> DELIVERY</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>24/7</em> PREMIUM SUPPORT</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>TRUSTED</em> SINCE 2023</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>10,000+</em> ACCOUNTS DELIVERED</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>5,000+</em> HAPPY CLIENTS</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>100%</em> SECURE TRANSACTIONS</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>INSTANT</em> DELIVERY</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>24/7</em> PREMIUM SUPPORT</span>
+                <span class="ticker-divider">◆</span>
+                <span class="ticker-item"><em>TRUSTED</em> SINCE 2023</span>
+                <span class="ticker-divider">◆</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TEXT REVEAL / STORY SECTION ========== -->
+    <section class="story-section" id="story">
+        <div class="story-sticky">
+            <div class="story-container">
+                <p class="story-text" id="story-text">
+                    <span class="story-word">We</span>
+                    <span class="story-word">don't</span>
+                    <span class="story-word">just</span>
+                    <span class="story-word">sell</span>
+                    <span class="story-word">accounts.</span>
+                    <span class="story-word story-word--accent">We</span>
+                    <span class="story-word story-word--accent">build</span>
+                    <span class="story-word story-word--accent">empires.</span>
+                    <span class="story-word">Every</span>
+                    <span class="story-word">transaction</span>
+                    <span class="story-word">is</span>
+                    <span class="story-word">a</span>
+                    <span class="story-word story-word--accent">premium</span>
+                    <span class="story-word story-word--accent">experience.</span>
+                    <span class="story-word">Every</span>
+                    <span class="story-word">account,</span>
+                    <span class="story-word">a</span>
+                    <span class="story-word story-word--accent">vault</span>
+                    <span class="story-word">of</span>
+                    <span class="story-word story-word--accent">digital</span>
+                    <span class="story-word story-word--accent">gold.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="services-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">OUR ECOSYSTEM</span>
+                <h2 class="section-title">Premium <em>Services</em></h2>
+                <p class="section-desc">A complete digital gaming ecosystem built for serious players and collectors.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-animate="fade-up" data-delay="0">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Buy & Sell Accounts</h3>
+                    <p>Verified premium Valorant accounts with rare skins, high ranks, and complete ownership transfer.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+                <div class="service-card" data-animate="fade-up" data-delay="0.05">
+                    <div class="service-icon service-icon--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                    </div>
+                    <h3>Account Rentals</h3>
+                    <p>Rent premium accounts by the hour, day, or week. Play on elite accounts without permanent purchase.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+                <div class="service-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="service-icon service-icon--green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <h3>Rank Boosting</h3>
+                    <p>Professional boosters to elevate your rank. From Iron to Immortal — guaranteed progression.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+                <div class="service-card" data-animate="fade-up" data-delay="0.15">
+                    <div class="service-icon service-icon--purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h3>Pro Coaching</h3>
+                    <p>1-on-1 sessions with Radiant-tier coaches. VOD reviews, aim training, and strategic gameplay mastery.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+                <div class="service-card" data-animate="fade-up" data-delay="0.2">
+                    <div class="service-icon service-icon--gold">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+                    </div>
+                    <h3>VP Top-Up</h3>
+                    <p>Instant Valorant Points at competitive rates. Get your VP delivered within minutes, guaranteed.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+                <div class="service-card" data-animate="fade-up" data-delay="0.25">
+                    <div class="service-icon service-icon--cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/><path d="M6 16h4"/></svg>
+                    </div>
+                    <h3>EMI Plans</h3>
+                    <p>Flexible installment options for premium accounts. Pay in easy monthly installments — zero hassle.</p>
+                    <span class="service-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS SECTION ========== -->
+    <section id="how-it-works" class="process-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">THE PROCESS</span>
+                <h2 class="section-title">How It <em>Works</em></h2>
+                <p class="section-desc">From browsing to ownership — we've made it seamlessly secure.</p>
+            </div>
+            <div class="process-track" data-animate="fade-up" data-delay="0.1">
+                <div class="process-step" data-step="1">
+                    <div class="process-icon-wrap">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        </div>
+                        <div class="process-connector"></div>
+                    </div>
+                    <div class="process-body">
+                        <span class="process-num">01</span>
+                        <h3>Browse & Select</h3>
+                        <p>Filter by rank, skins, price, or server. Every listing is verified before it appears.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-step="2">
+                    <div class="process-icon-wrap">
+                        <div class="process-icon process-icon--blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                        </div>
+                        <div class="process-connector"></div>
+                    </div>
+                    <div class="process-body">
+                        <span class="process-num">02</span>
+                        <h3>Contact & Confirm</h3>
+                        <p>Reach us on WhatsApp or Discord. Our team walks you through every step in real-time.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-step="3">
+                    <div class="process-icon-wrap">
+                        <div class="process-icon process-icon--gold">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                        </div>
+                        <div class="process-connector"></div>
+                    </div>
+                    <div class="process-body">
+                        <span class="process-num">03</span>
+                        <h3>Secure Payment</h3>
+                        <p>Pay via UPI, IMPS, or crypto. Funds held in escrow until delivery is confirmed.</p>
+                    </div>
+                </div>
+                <div class="process-step" data-step="4">
+                    <div class="process-icon-wrap">
+                        <div class="process-icon process-icon--green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                        </div>
+                    </div>
+                    <div class="process-body">
+                        <span class="process-num">04</span>
+                        <h3>Instant Delivery</h3>
+                        <p>AES-encrypted credentials delivered instantly. Full ownership transfer, no strings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="process-guarantee" data-animate="fade-up" data-delay="0.2">
+                <div class="pg-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>100% Escrow Protected</span>
+                </div>
+                <div class="pg-divider"></div>
+                <div class="pg-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <span>Delivery Under 10 Minutes</span>
+                </div>
+                <div class="pg-divider"></div>
+                <div class="pg-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    <span>24h Buyer Protection</span>
+                </div>
+                <div class="pg-divider"></div>
+                <div class="pg-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                    <span>Verified Sellers Only</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MARKETPLACE SECTION ========== -->
+    <section id="marketplace" class="marketplace-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">PREMIUM MARKETPLACE</span>
+                <h2 class="section-title">Featured <em>Listings</em></h2>
+                <p class="section-desc">Hand-picked, verified accounts with the rarest inventories and pristine ownership history.</p>
+            </div>
+            <div class="market-filters" data-animate="fade-up" data-delay="0.1">
+                <div class="market-search-wrap">
+                    <input type="text" id="market-search" class="market-search" placeholder="Search listings..." autocomplete="off" />
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="market-search-icon"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <div class="market-filter-chips">
+                    <button class="filter-chip filter-chip--active" data-filter="all">All</button>
+                    <button class="filter-chip" data-filter="premium">Premium</button>
+                    <button class="filter-chip" data-filter="ranked">Ranked</button>
+                    <button class="filter-chip" data-filter="skins">Rare Skins</button>
+                    <button class="filter-chip" data-filter="rental">Rentals</button>
+                    <button class="filter-chip" data-filter="promo">Promo</button>
+                </div>
+                <span class="market-count" id="market-count"></span>
+            </div>
+            <div class="market-grid">
+                <!-- Listing 1 -->
+                <div class="listing-card" data-animate="fade-up" data-delay="0" data-category="premium ranked">
+                    <div class="listing-cover" style="--cover-hue: 0;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--premium">PREMIUM</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--immortal"></span>
+                            <span>Immortal 3</span>
+                        </div>
+                        <div class="listing-quick-actions">
+                            <button class="listing-quick-btn" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="listing-quick-btn" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 180;" title="Reaver Vandal"></div>
+                            <div class="skin-dot" style="--dot-hue: 280;" title="Prime Phantom"></div>
+                            <div class="skin-dot" style="--dot-hue: 45;" title="Elderflame Op"></div>
+                            <div class="skin-dot" style="--dot-hue: 0;" title="Sentinels of Light"></div>
+                            <span class="skin-more">+47 skins</span>
+                        </div>
+                        <h4 class="listing-name">Shadow Sovereign Collection</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                51 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 247
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 0;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">VaultVerified</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    4.9 · 342 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-current">₹12,499</span>
+                                <span class="price-original">₹18,999</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--rent">Rent</button>
+                                <button class="listing-btn listing-btn--buy">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 2 -->
+                <div class="listing-card" data-animate="fade-up" data-delay="0.05" data-category="premium skins">
+                    <div class="listing-cover" style="--cover-hue: 270;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--hot">HOT</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--radiant"></span>
+                            <span>Radiant</span>
+                        </div>
+                        <div class="listing-quick-actions">
+                            <button class="listing-quick-btn" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="listing-quick-btn" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 300;" title="Champions Vandal"></div>
+                            <div class="skin-dot" style="--dot-hue: 200;" title="Ion Phantom"></div>
+                            <div class="skin-dot" style="--dot-hue: 120;" title="Glitchpop Classic"></div>
+                            <div class="skin-dot" style="--dot-hue: 30;" title="RGX Vandal"></div>
+                            <span class="skin-more">+89 skins</span>
+                        </div>
+                        <h4 class="listing-name">Radiant Apex — Full Inventory</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                93 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 412
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 270;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">EliteVault</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    5.0 · 128 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-current">₹24,999</span>
+                                <span class="price-original">₹35,000</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--rent">Rent</button>
+                                <button class="listing-btn listing-btn--buy">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 3 — SOLD overlay -->
+                <div class="listing-card listing-card--sold" data-animate="fade-up" data-delay="0.1" data-category="ranked">
+                    <div class="listing-overlay"><span>SOLD</span></div>
+                    <div class="listing-cover" style="--cover-hue: 200;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--sold">SOLD</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--diamond"></span>
+                            <span>Diamond 3</span>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 60;" title="Prime 2.0"></div>
+                            <div class="skin-dot" style="--dot-hue: 330;" title="Spectrum"></div>
+                            <div class="skin-dot" style="--dot-hue: 90;" title="Recon"></div>
+                            <span class="skin-more">+23 skins</span>
+                        </div>
+                        <h4 class="listing-name">Diamond Dominator Pack</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                27 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 156
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 200;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">ProGamer_X</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    4.7 · 89 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-current">₹6,999</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--buy" disabled>Sold Out</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 4 — Rental with countdown -->
+                <div class="listing-card listing-card--rented" data-animate="fade-up" data-delay="0.15" data-category="rental">
+                    <div class="listing-overlay listing-overlay--rented">
+                        <span>RENTED</span>
+                        <div class="rental-countdown" data-hours="47" data-minutes="23">
+                            <div class="countdown-unit"><span class="countdown-num">47</span><span class="countdown-label">HRS</span></div>
+                            <span class="countdown-sep">:</span>
+                            <div class="countdown-unit"><span class="countdown-num">23</span><span class="countdown-label">MIN</span></div>
+                        </div>
+                    </div>
+                    <div class="listing-cover" style="--cover-hue: 140;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--rented">RENTED</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--ascendant"></span>
+                            <span>Ascendant 2</span>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 15;" title="Oni Phantom"></div>
+                            <div class="skin-dot" style="--dot-hue: 240;" title="Sovereign"></div>
+                            <span class="skin-more">+31 skins</span>
+                        </div>
+                        <h4 class="listing-name">Ascendant Ace Bundle</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                35 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 289
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 140;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">VaultKing</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    4.8 · 216 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-rent">₹199/hr</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--buy" disabled>Currently Rented</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 5 — Promo -->
+                <div class="listing-card" data-animate="fade-up" data-delay="0.2" data-category="promo premium skins">
+                    <div class="listing-cover" style="--cover-hue: 340;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--promo">40% OFF</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--immortal"></span>
+                            <span>Immortal 1</span>
+                        </div>
+                        <div class="listing-quick-actions">
+                            <button class="listing-quick-btn" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="listing-quick-btn" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 350;" title="Champions 2022"></div>
+                            <div class="skin-dot" style="--dot-hue: 50;" title="Araxys"></div>
+                            <div class="skin-dot" style="--dot-hue: 170;" title="Chronovoid"></div>
+                            <div class="skin-dot" style="--dot-hue: 260;" title="Mystbloom"></div>
+                            <span class="skin-more">+62 skins</span>
+                        </div>
+                        <h4 class="listing-name">Crimson Elite Inventory</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                66 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 380
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 340;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">SkinVault_Pro</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    4.9 · 567 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-current">₹8,999</span>
+                                <span class="price-original">₹14,999</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--rent">Rent</button>
+                                <button class="listing-btn listing-btn--buy">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Listing 6 -->
+                <div class="listing-card" data-animate="fade-up" data-delay="0.25" data-category="ranked rental">
+                    <div class="listing-cover" style="--cover-hue: 30;">
+                        <div class="listing-cover-bg"></div>
+                        <div class="listing-badge listing-badge--new">NEW</div>
+                        <div class="listing-rank-badge">
+                            <span class="rank-icon rank-icon--platinum"></span>
+                            <span>Platinum 3</span>
+                        </div>
+                        <div class="listing-quick-actions">
+                            <button class="listing-quick-btn" title="Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                            <button class="listing-quick-btn" title="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="listing-body">
+                        <div class="listing-skin-preview">
+                            <div class="skin-dot" style="--dot-hue: 30;" title="Magepunk"></div>
+                            <div class="skin-dot" style="--dot-hue: 110;" title="BlastX"></div>
+                            <span class="skin-more">+15 skins</span>
+                        </div>
+                        <h4 class="listing-name">Starter Pro — Value Pick</h4>
+                        <div class="listing-meta">
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l2 4.5H15l-3.7 3 1.4 4.5L8 10.3 3.3 13l1.4-4.5L1 5.5h5L8 1z"/></svg>
+                                19 Skins
+                            </span>
+                            <span class="listing-meta-item">
+                                <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm1 8.41l-3 2V5.59l3 2v.82z"/></svg>
+                                Level 92
+                            </span>
+                        </div>
+                        <div class="listing-seller">
+                            <div class="seller-avatar" style="--avatar-hue: 30;"></div>
+                            <div class="seller-info">
+                                <span class="seller-name">QuickVault</span>
+                                <span class="seller-trust">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                                    4.6 · 45 sales
+                                </span>
+                            </div>
+                        </div>
+                        <div class="listing-footer">
+                            <div class="listing-price">
+                                <span class="price-current">₹2,499</span>
+                            </div>
+                            <div class="listing-actions">
+                                <button class="listing-btn listing-btn--rent">Rent</button>
+                                <button class="listing-btn listing-btn--buy">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="market-cta" data-animate="fade-up">
+                <a href="#" class="btn btn--primary btn--lg">
+                    <span>View All Listings</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HORIZONTAL SHOWCASE ========== -->
+    <section id="showcase" class="showcase-section">
+        <div class="showcase-header" data-animate="fade-up">
+            <span class="section-tag">EXCLUSIVE SHOWCASE</span>
+            <h2 class="section-title">Premium <em>Collection</em></h2>
+        </div>
+        <div class="showcase-sticky">
+            <div class="showcase-track" id="showcase-track">
+                <div class="showcase-card">
+                    <div class="showcase-card-visual" style="--sc-hue: 350;">
+                        <div class="showcase-card-glow"></div>
+                        <div class="showcase-card-rank">RADIANT</div>
+                    </div>
+                    <div class="showcase-card-info">
+                        <h3>Phantom Lord Collection</h3>
+                        <p>120+ skins · Radiant Peak · Full Champions Bundle</p>
+                        <span class="showcase-price">₹45,000</span>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-card-visual" style="--sc-hue: 270;">
+                        <div class="showcase-card-glow"></div>
+                        <div class="showcase-card-rank">IMMORTAL</div>
+                    </div>
+                    <div class="showcase-card-info">
+                        <h3>Neon Striker Bundle</h3>
+                        <p>85+ skins · Immortal 3 · All Battle Pass Complete</p>
+                        <span class="showcase-price">₹28,500</span>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-card-visual" style="--sc-hue: 180;">
+                        <div class="showcase-card-glow"></div>
+                        <div class="showcase-card-rank">ASCENDANT</div>
+                    </div>
+                    <div class="showcase-card-info">
+                        <h3>Glacier Fade Edition</h3>
+                        <p>55+ skins · Ascendant 3 · Rare Knife Collection</p>
+                        <span class="showcase-price">₹15,999</span>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-card-visual" style="--sc-hue: 45;">
+                        <div class="showcase-card-glow"></div>
+                        <div class="showcase-card-rank">DIAMOND</div>
+                    </div>
+                    <div class="showcase-card-info">
+                        <h3>Golden Arsenal Pack</h3>
+                        <p>40+ skins · Diamond 2 · Exclusive Gun Buddies</p>
+                        <span class="showcase-price">₹9,799</span>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-card-visual" style="--sc-hue: 0;">
+                        <div class="showcase-card-glow"></div>
+                        <div class="showcase-card-rank">RADIANT</div>
+                    </div>
+                    <div class="showcase-card-info">
+                        <h3>Crimson Dynasty Vault</h3>
+                        <p>150+ skins · Radiant · Every Premium Bundle</p>
+                        <span class="showcase-price">₹62,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRUST SECTION ========== -->
+    <section id="trust" class="trust-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">TRUSTED WORLDWIDE</span>
+                <h2 class="section-title">What Our <em>Clients</em> Say</h2>
+                <p class="section-desc">Join thousands of satisfied customers who chose VaultSkins for their premium gaming needs.</p>
+            </div>
+            <div class="trust-badges" data-animate="fade-up" data-delay="0.1">
+                <div class="trust-badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <span>SSL Secured</span>
+                </div>
+                <div class="trust-badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                    <span>Verified Sellers</span>
+                </div>
+                <div class="trust-badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+                    <span>Secure Payments</span>
+                </div>
+                <div class="trust-badge-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    <span>24/7 Support</span>
+                </div>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-animate="fade-up" data-delay="0">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"Bought a Radiant account with 80+ skins. Delivery was instant, credentials worked perfectly, and the support team guided me through every step. Absolutely premium experience."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="--ta-hue: 0;"></div>
+                        <div>
+                            <strong>Arjun M.</strong>
+                            <span>Purchased Radiant Account</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-animate="fade-up" data-delay="0.05">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"The rental service is genius. Tried an Immortal account for a weekend and it was incredible. The whole process felt secure and professional. Will definitely be back."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="--ta-hue: 220;"></div>
+                        <div>
+                            <strong>Sarah K.</strong>
+                            <span>Used Rental Service</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="testimonial-stars">
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2.3 5.1H16l-4.6 3.5 1.8 5.4L8 10.6 2.8 14l1.8-5.4L0 5.1h5.7L8 0z"/></svg>
+                    </div>
+                    <p class="testimonial-text">"Got boosted from Gold to Diamond in under 48 hours. The booster was incredibly skilled and kept me updated at each milestone. This platform is leagues above anything else out there."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="--ta-hue: 120;"></div>
+                        <div>
+                            <strong>Dev R.</strong>
+                            <span>Rank Boosting Client</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MEMBERSHIP PLANS ========== -->
+    <section id="plans" class="plans-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">MEMBERSHIP</span>
+                <h2 class="section-title">Choose Your <em>Plan</em></h2>
+                <p class="section-desc">Unlock exclusive benefits, priority access, and premium services with VaultSkins membership.</p>
+            </div>
+            <div class="plans-grid">
+                <div class="plan-card" data-animate="fade-up" data-delay="0">
+                    <div class="plan-header">
+                        <span class="plan-tier">STARTER</span>
+                        <div class="plan-price">
+                            <span class="plan-currency">₹</span>
+                            <span class="plan-amount">499</span>
+                            <span class="plan-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Access to standard listings</li>
+                        <li>5 rental hours/month</li>
+                        <li>Community support</li>
+                        <li>Basic account browsing</li>
+                        <li class="plan-feature--disabled">Priority support</li>
+                        <li class="plan-feature--disabled">EMI options</li>
+                        <li class="plan-feature--disabled">Exclusive drops</li>
+                    </ul>
+                    <button class="btn btn--glass btn--full">Get Started</button>
+                </div>
+                <div class="plan-card plan-card--featured" data-animate="fade-up" data-delay="0.05">
+                    <div class="plan-popular">MOST POPULAR</div>
+                    <div class="plan-header">
+                        <span class="plan-tier">PREMIUM</span>
+                        <div class="plan-price">
+                            <span class="plan-currency">₹</span>
+                            <span class="plan-amount">1,499</span>
+                            <span class="plan-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Access to all listings + premium</li>
+                        <li>20 rental hours/month</li>
+                        <li>Priority 24/7 support</li>
+                        <li>EMI payment options</li>
+                        <li>Early access to new drops</li>
+                        <li>10% discount on all purchases</li>
+                        <li class="plan-feature--disabled">Exclusive vault access</li>
+                    </ul>
+                    <button class="btn btn--primary btn--full">Get Premium</button>
+                </div>
+                <div class="plan-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="plan-header">
+                        <span class="plan-tier">ELITE</span>
+                        <div class="plan-price">
+                            <span class="plan-currency">₹</span>
+                            <span class="plan-amount">3,999</span>
+                            <span class="plan-period">/mo</span>
+                        </div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Unlimited access to all listings</li>
+                        <li>Unlimited rental hours</li>
+                        <li>Dedicated account manager</li>
+                        <li>Zero-interest EMI</li>
+                        <li>Exclusive vault-only drops</li>
+                        <li>20% discount on everything</li>
+                        <li>Free coaching session/month</li>
+                    </ul>
+                    <button class="btn btn--glass btn--full">Go Elite</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA / CONTACT SECTION ========== -->
+    <section id="contact" class="cta-section">
+        <div class="cta-bg">
+            <div class="cta-grid"></div>
+            <div class="cta-glow"></div>
+        </div>
+        <div class="section-container">
+            <div class="cta-content" data-animate="fade-up">
+                <span class="section-tag">READY TO LEVEL UP?</span>
+                <h2 class="cta-title">Join the <em>Premium Vault</em></h2>
+                <p class="cta-desc">Connect with us on WhatsApp or Discord for personalized service, exclusive deals, and instant support.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/919999999999" target="_blank" class="cta-btn cta-btn--whatsapp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <span>WhatsApp Us</span>
+                    </a>
+                    <a href="https://discord.gg/vaultskins" target="_blank" class="cta-btn cta-btn--discord">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span>Join Discord</span>
+                    </a>
+                    <a href="#" class="cta-btn cta-btn--inquiry">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                        <span>Direct Inquiry</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 2L2 9v14l14 7 14-7V9L16 2z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <path d="M16 2v28M2 9l14 7 14-7M2 23l14-7 14 7" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                            <circle cx="16" cy="16" r="4" fill="currentColor" opacity="0.8"/>
+                        </svg>
+                        <span>VAULT<em>SKINS</em></span>
+                    </a>
+                    <p>The premium digital vault for Valorant accounts, rare skins, and elite gaming services. Trusted by thousands.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <a href="#marketplace">Marketplace</a>
+                        <a href="#services">Services</a>
+                        <a href="#showcase">Showcase</a>
+                        <a href="#plans">Membership</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <a href="#">Rank Boosting</a>
+                        <a href="#">Coaching</a>
+                        <a href="#">VP Top-Up</a>
+                        <a href="#">Account Rentals</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Support</h4>
+                        <a href="#">FAQ</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VaultSkins. All rights reserved. Premium Digital Services Platform.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Discord">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== AGENTS SHOWCASE ========== -->
+    <section id="showcase" class="agents-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">ELITE ROSTER</span>
+                <h2 class="section-title">Agents <em>Showcase</em></h2>
+                <p class="section-desc">Master your craft. Explore top-tier agents featured in our premium accounts.</p>
+            </div>
+            <div class="agents-grid" data-animate="fade-up" data-delay="0.1">
+                <!-- Agent cards will be injected by JS or statically added here -->
+                <div class="agent-card">
+                    <div class="agent-bg" style="background-image: url('https://media.valorant-api.com/agents/f94c3b30-42be-e959-8e18-284bd4a12606/background.png')"></div>
+                    <img src="https://media.valorant-api.com/agents/f94c3b30-42be-e959-8e18-284bd4a12606/fullportrait.png" alt="Jett" class="agent-img">
+                    <div class="agent-info">
+                        <span class="agent-role">Duelist</span>
+                        <h3 class="agent-name">Jett</h3>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-bg" style="background-image: url('https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/background.png')"></div>
+                    <img src="https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/fullportrait.png" alt="Cypher" class="agent-img">
+                    <div class="agent-info">
+                        <span class="agent-role">Sentinel</span>
+                        <h3 class="agent-name">Cypher</h3>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-bg" style="background-image: url('https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/background.png')"></div>
+                    <img src="https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/fullportrait.png" alt="Sova" class="agent-img">
+                    <div class="agent-info">
+                        <span class="agent-role">Initiator</span>
+                        <h3 class="agent-name">Sova</h3>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-bg" style="background-image: url('https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/background.png')"></div>
+                    <img src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png" alt="Omen" class="agent-img">
+                    <div class="agent-info">
+                        <span class="agent-role">Controller</span>
+                        <h3 class="agent-name">Omen</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS CAROUSEL ========== -->
+    <section id="reviews" class="testimonials-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">COMMUNITY</span>
+                <h2 class="section-title">Verified <em>Reviews</em></h2>
+                <p class="section-desc">Don't just take our word for it. Hear from our elite clientele.</p>
+            </div>
+        </div>
+        <div class="testimonials-marquee" data-animate="fade-up" data-delay="0.1">
+            <div class="marquee-track">
+                <!-- Card 1 -->
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar">A</div>
+                        <div class="testi-meta">
+                            <h4>Alex J.</h4>
+                            <span>Purchased Radiant Apex</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Unbelievable service. The AES-encrypted delivery gave me complete peace of mind. Account was exactly as described, peak Radiant with full inventory."</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--blue)">S</div>
+                        <div class="testi-meta">
+                            <h4>Sarah T.</h4>
+                            <span>Rented Ascendant Ace</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Renting an account for the weekend tournament was seamless. Credentials auto-rotated perfectly at the end. Highly recommend their rental service!"</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--gold)">M</div>
+                        <div class="testi-meta">
+                            <h4>Marcus L.</h4>
+                            <span>Rank Boosting</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Boosters are extremely professional. Daily updates via WhatsApp, used VPN offline mode, and got me from Plat to Ascendant in just a few days."</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--green)">R</div>
+                        <div class="testi-meta">
+                            <h4>Rohit K.</h4>
+                            <span>Pro Coaching</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"The 1-on-1 coaching session completely changed my perspective on holding sites as Cypher. The VOD review was detailed and very helpful."</p>
+                </div>
+                <!-- Duplicates for seamless scroll -->
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar">A</div>
+                        <div class="testi-meta">
+                            <h4>Alex J.</h4>
+                            <span>Purchased Radiant Apex</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Unbelievable service. The AES-encrypted delivery gave me complete peace of mind. Account was exactly as described, peak Radiant with full inventory."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--blue)">S</div>
+                        <div class="testi-meta">
+                            <h4>Sarah T.</h4>
+                            <span>Rented Ascendant Ace</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Renting an account for the weekend tournament was seamless. Credentials auto-rotated perfectly at the end. Highly recommend their rental service!"</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--gold)">M</div>
+                        <div class="testi-meta">
+                            <h4>Marcus L.</h4>
+                            <span>Rank Boosting</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"Boosters are extremely professional. Daily updates via WhatsApp, used VPN offline mode, and got me from Plat to Ascendant in just a few days."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testi-header">
+                        <div class="testi-avatar" style="background:var(--green)">R</div>
+                        <div class="testi-meta">
+                            <h4>Rohit K.</h4>
+                            <span>Pro Coaching</span>
+                        </div>
+                        <div class="testi-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="testi-body">"The 1-on-1 coaching session completely changed my perspective on holding sites as Cypher. The VOD review was detailed and very helpful."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ SECTION ========== -->
+    <section id="faq" class="faq-section">
+        <div class="section-container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">HELP CENTER</span>
+                <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+                <p class="section-desc">Everything you need to know about VaultSkins marketplace and services.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-col">
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">Is it safe to buy or rent accounts?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>Yes. All accounts undergo multi-step seller verification and admin approval. Credentials are AES-encrypted and only revealed after payment. We use escrow protection on all transactions.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">How do I access my rented account?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>After confirming your rental on WhatsApp or Discord, credentials are shared instantly via secure message. Rentals auto-expire at the agreed time.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">What payment methods do you accept?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>UPI (all apps), bank transfer, IMPS/NEFT, and select crypto. No international cards currently. EMI options available for Premium members.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">What is your refund policy?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>If the account is not as described, we offer a full refund within 24 hours of purchase. Contact support with evidence via WhatsApp.</p></div>
+                    </div>
+                </div>
+                <div class="faq-col">
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">How long does rank boosting take?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>Iron to Bronze: 12–24h. Gold to Diamond: 3–5 days. Diamond to Immortal: 5–8 days. We provide daily progress updates via WhatsApp.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">Is rank boosting safe for my account?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>We use VPN matching your region, offline mode on your account, and never use cheats. All boosters are Immortal+ ranked players with clean histories.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">Can I watch coaching sessions later?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>Yes! All sessions are recorded with your consent and shared via Google Drive within 24 hours. VOD reviews are included in Pro and Elite plans.</p></div>
+                    </div>
+                    <div class="faq-item" data-animate="fade-up">
+                        <button class="faq-q">How are sellers verified?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-chevron"><polyline points="6 9 12 15 18 9"/></svg></button>
+                        <div class="faq-a"><p>Sellers go through ID check, account ownership proof, and admin approval. Only verified sellers can list. All listings are manually reviewed before going live.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-cta" data-animate="fade-up">
+                <p>Still have questions? We reply in under 5 minutes.</p>
+                <a href="https://wa.me/919999999999" target="_blank" class="btn btn--primary">WhatsApp Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FLOATING ELEMENTS ========== -->
+
+    <!-- WhatsApp FAB -->
+    <a href="https://wa.me/919999999999" target="_blank" class="whatsapp-fab" title="Chat on WhatsApp" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span class="fab-tooltip">Chat with us</span>
+    </a>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- ========== CUSTOMIZER PANEL ========== -->
+    <div class="customizer-overlay" id="customizer-overlay"></div>
+    <div class="customizer-panel" id="customizer-panel">
+        <div class="cust-header">
+            <div class="cust-header-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+                <span>Site Customizer</span>
+            </div>
+            <button class="cust-close" id="customizer-close">×</button>
+        </div>
+
+        <div class="cust-body">
+            <div class="cust-section">
+                <div class="cust-label">Accent Color</div>
+                <div class="cust-colors" id="cust-colors">
+                    <button class="cust-color active" data-color="#dc2626" data-glow="rgba(220,38,38,0.3)" style="background:#dc2626" title="Crimson Red"></button>
+                    <button class="cust-color" data-color="#3b82f6" data-glow="rgba(59,130,246,0.3)" style="background:#3b82f6" title="Electric Blue"></button>
+                    <button class="cust-color" data-color="#8b5cf6" data-glow="rgba(139,92,246,0.3)" style="background:#8b5cf6" title="Violet"></button>
+                    <button class="cust-color" data-color="#10b981" data-glow="rgba(16,185,129,0.3)" style="background:#10b981" title="Emerald"></button>
+                    <button class="cust-color" data-color="#f59e0b" data-glow="rgba(245,158,11,0.3)" style="background:#f59e0b" title="Amber"></button>
+                    <button class="cust-color" data-color="#ec4899" data-glow="rgba(236,72,153,0.3)" style="background:#ec4899" title="Pink"></button>
+                    <button class="cust-color" data-color="#06b6d4" data-glow="rgba(6,182,212,0.3)" style="background:#06b6d4" title="Cyan"></button>
+                    <input type="color" class="cust-color-picker" id="cust-custom-color" value="#dc2626" title="Custom color" />
+                </div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Background</div>
+                <div class="cust-bg-options" id="cust-bg-options">
+                    <button class="cust-bg-btn active" data-bg="#050507" data-bg2="#0a0a0f">⬛ Void Black</button>
+                    <button class="cust-bg-btn" data-bg="#0a0812" data-bg2="#0f0a18">🟣 Deep Violet</button>
+                    <button class="cust-bg-btn" data-bg="#000d1a" data-bg2="#001428">🔵 Midnight Blue</button>
+                    <button class="cust-bg-btn" data-bg="#080f08" data-bg2="#0d180d">🟢 Dark Forest</button>
+                    <button class="cust-bg-btn" data-bg="#14121a" data-bg2="#1a1624">💜 Slate</button>
+                </div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Font Family</div>
+                <div class="cust-font-options" id="cust-font-options">
+                    <button class="cust-font-btn active" data-font="'Outfit', sans-serif">Outfit (Default)</button>
+                    <button class="cust-font-btn" data-font="'Inter', sans-serif">Inter</button>
+                    <button class="cust-font-btn" data-font="'Space Grotesk', sans-serif">Space Grotesk</button>
+                    <button class="cust-font-btn" data-font="'Rajdhani', sans-serif">Rajdhani</button>
+                </div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Glass Blur Intensity</div>
+                <input type="range" class="cust-slider" id="cust-blur" min="0" max="40" value="20" />
+                <div class="cust-slider-labels"><span>None</span><span>Max</span></div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Animation Speed</div>
+                <input type="range" class="cust-slider" id="cust-speed" min="1" max="10" value="5" />
+                <div class="cust-slider-labels"><span>Slow</span><span>Fast</span></div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Orb Visibility</div>
+                <input type="range" class="cust-slider" id="cust-orb" min="0" max="100" value="85" />
+                <div class="cust-slider-labels"><span>Hidden</span><span>Bright</span></div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Toggles</div>
+                <div class="cust-toggles">
+                    <label class="cust-toggle-row">
+                        <span>Cursor Glow</span>
+                        <input type="checkbox" id="cust-cursor" checked />
+                        <span class="cust-toggle-track"></span>
+                    </label>
+                    <label class="cust-toggle-row">
+                        <span>Ticker Strip</span>
+                        <input type="checkbox" id="cust-ticker" checked />
+                        <span class="cust-toggle-track"></span>
+                    </label>
+                    <label class="cust-toggle-row">
+                        <span>3D Orb</span>
+                        <input type="checkbox" id="cust-orb-toggle" checked />
+                        <span class="cust-toggle-track"></span>
+                    </label>
+                    <label class="cust-toggle-row">
+                        <span>Particle Effects</span>
+                        <input type="checkbox" id="cust-particles" checked />
+                        <span class="cust-toggle-track"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="cust-section">
+                <div class="cust-label">Border Radius</div>
+                <input type="range" class="cust-slider" id="cust-radius" min="0" max="32" value="16" />
+                <div class="cust-slider-labels"><span>Sharp</span><span>Rounded</span></div>
+            </div>
+        </div>
+
+        <div class="cust-footer">
+            <button class="cust-reset" id="cust-reset">Reset to Default</button>
+            <button class="cust-apply" id="cust-export">Export CSS</button>
+        </div>
+    </div>
+
+    <!-- ========== SERVICE DETAIL MODAL ========== -->
+    <div class="svc-modal-overlay" id="svc-modal-overlay">
+        <div class="svc-modal" id="svc-modal">
+            <button class="svc-modal-close" id="svc-modal-close">×</button>
+            <div id="svc-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ========== LISTING DETAIL MODAL ========== -->
+    <div class="listing-modal-overlay" id="listing-modal-overlay">
+        <div class="listing-modal" id="listing-modal">
+            <button class="listing-modal-close" id="listing-modal-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div id="listing-modal-content" class="listing-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ========== ORDER INQUIRY MODAL ========== -->
+    <div class="inquiry-modal-overlay" id="inquiry-modal-overlay">
+        <div class="inquiry-modal" id="inquiry-modal">
+            <button class="inquiry-modal-close" id="inquiry-modal-close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="inquiry-modal-inner">
+                <div class="inquiry-modal-tag">🛒 PLACE ORDER</div>
+                <h2 class="inquiry-modal-title">Complete Your <em>Inquiry</em></h2>
+                <p class="inquiry-modal-subtitle">We'll reach out on WhatsApp within 5 minutes to finalize your order.</p>
+                <div id="inquiry-listing-ref" class="inquiry-listing-ref"></div>
+                <form class="inquiry-form" id="inquiry-form">
+                    <div class="inquiry-form-row">
+                        <div class="inquiry-form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="inq-name" placeholder="e.g. Arjun Mehta" required />
+                        </div>
+                        <div class="inquiry-form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" id="inq-phone" placeholder="+91 98765 43210" required />
+                        </div>
+                    </div>
+                    <div class="inquiry-form-group">
+                        <label>Order Type</label>
+                        <div class="inquiry-type-toggle" id="inquiry-type-toggle">
+                            <button type="button" class="iqt-btn active" data-type="buy">Buy Now</button>
+                            <button type="button" class="iqt-btn" data-type="rent">Rent</button>
+                        </div>
+                    </div>
+                    <div class="inquiry-rent-options" id="inquiry-rent-options" style="display:none">
+                        <label>Rental Duration</label>
+                        <div class="inquiry-duration-chips">
+                            <button type="button" class="dur-chip" data-dur="1h">1 Hour</button>
+                            <button type="button" class="dur-chip dur-chip--active" data-dur="24h">1 Day</button>
+                            <button type="button" class="dur-chip" data-dur="72h">3 Days</button>
+                            <button type="button" class="dur-chip" data-dur="168h">1 Week</button>
+                        </div>
+                    </div>
+                    <div class="inquiry-form-group">
+                        <label>Message / Requirements <span>(optional)</span></label>
+                        <textarea id="inq-msg" rows="3" placeholder="Any special requirements or questions..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full inquiry-submit" id="inquiry-submit">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <span>Send to WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
